@@ -19,6 +19,7 @@ _book/
 *.synctex.gz
 *.toc
 *.xdv
+*/.tex
 
 # OS / editor clutter
 .DS_Store
