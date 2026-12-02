@@ -7,14 +7,13 @@ book:
   title: "Your Next Book Title"
   subtitle: "Your Subtitle or Edition Note"
   author: "Nathaniel Ingle"
-  date: "2026"
+  date: today
+  date-format: "YYYY"
   output-file: "your-next-book"
   cover-image: images/cover.png
   chapters:
     - index.md                    # Preface / Introduction (unnumbered)
-    - chapters/01-chapter-one.md
-    - chapters/02-chapter-two.md
-    - chapters/99-backmatter.md
+    - chapters/my-first-chapter.md
 
 # --- CUSTOM IMPRINT & COPYRIGHT VARIABLES (USED BY tex/before-body.tex) ---
 imprint: "Saint Rosa's Cathedral Press"
@@ -42,6 +41,8 @@ format:
     documentclass: book
     classoption: [12pt]
     pdf-engine: lualatex
+    hyperrefoptions:
+      - hidelinks
     toc: true
     number-sections: false
     geometry:

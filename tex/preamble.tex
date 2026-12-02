@@ -7,19 +7,13 @@
 \usepackage{csquotes}       % Recommended by biblatex
 \usepackage{censor}
 \usepackage{luatexja}       % Japanese glyph support under LuaLaTeX
-\usepackage{pgfornament}    % LuaLaTeX-native Vectorian ornaments (same #82)
-
-% Hide colored PDF hyperlink boxes cleanly
-\hypersetup{hidelinks}
 
 % --- SCENE BREAK ---
 \newcommand{\scenebreak}{%
-  \par\vspace{0.5em}
-  \begin{center}
-    \pgfornament[width=3cm]{82}
-  \end{center}
-  \par\vspace{0.5em}
-  \noindent
+  \par\vspace{0.75em}
+  {\centering *\quad*\quad*\quad\par}%
+  \vspace{0.75em}
+  \noindent\ignorespaces
 }
 
 % --- CUSTOM CHAPTER AUTHOR (With ToC Entry) ---

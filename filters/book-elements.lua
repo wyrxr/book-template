@@ -28,7 +28,7 @@ function Div(el)
     if quarto.doc.is_format("latex") then
       return pandoc.RawBlock("latex", "\\scenebreak")
     else
-      return pandoc.RawBlock("html", '<p class="scenebreak" aria-hidden="true">&#10087;</p>')
+      return pandoc.RawBlock("html", '<p class="scenebreak" aria-hidden="true">*&emsp;*&emsp;*</p>')
     end
   end
 
@@ -39,5 +39,14 @@ function Div(el)
     else
       return pandoc.RawBlock("html", '<p class="chapterauthor">' .. name .. "</p>")
     end
+  end
+end
+
+-- Optional: turns plain Markdown *** into the same dinkus
+function HorizontalRule()
+  if quarto.doc.is_format("latex") then
+    return pandoc.RawBlock("latex", "\\scenebreak")
+  else
+    return pandoc.RawBlock("html", '<p class="scenebreak" aria-hidden="true">*&emsp;*&emsp;*</p>')
   end
 end

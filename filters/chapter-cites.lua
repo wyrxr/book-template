@@ -31,10 +31,15 @@ end
 local function finalize_chapter_refs(blocks, prefix, bib_title, auto_inserted)
   local out = pandoc.List()
   for _, blk in ipairs(blocks) do
-    -- If we auto-inserted #refs, only emit the heading if citeproc populated it
-    if auto_inserted and blk.t == "Div" and blk.identifier == "refs" then
+    local is_refs = blk.t == "Div"
+      and (blk.identifier == "refs" or blk.classes:includes("csl-bib-body"))
+
+    if is_refs then
+      -- Never emit an empty #refs block (causes LaTeX "missing \item" error)
       if #blk.content > 0 then
-        out:insert(pandoc.Header(2, bib_title, pandoc.Attr("", {"unnumbered"})))
+        if auto_inserted then
+          out:insert(pandoc.Header(2, bib_title, pandoc.Attr("", {"unnumbered"})))
+        end
         out:insert(blk)
       end
     else
@@ -42,17 +47,21 @@ local function finalize_chapter_refs(blocks, prefix, bib_title, auto_inserted)
     end
   end
 
-  -- Namespace all ref IDs per chapter to prevent duplicate IDs in EPUB3/LaTeX
+  -- Namespace IDs per chapter while preserving the leading "ref-" prefix
+  -- that Pandoc's LaTeX writer requires to emit \bibitem inside CSLReferences
   return pandoc.Pandoc(out):walk({
     Div = function(el)
-      if el.identifier == "refs" or el.identifier:match("^ref%-") then
-        el.identifier = prefix .. el.identifier
+      if el.identifier == "refs" then
+        el.identifier = prefix .. "refs"
+        return el
+      elseif el.identifier:match("^ref%-") then
+        el.identifier = "ref-" .. prefix .. el.identifier:sub(5)
         return el
       end
     end,
     Link = function(el)
       if el.target:match("^#ref%-") then
-        el.target = "#" .. prefix .. el.target:sub(2)
+        el.target = "#ref-" .. prefix .. el.target:sub(6)
         return el
       end
     end

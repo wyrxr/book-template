@@ -13,6 +13,10 @@ using MLA rules [@mccarthy1960, p. 42] and index terms like
 :::
 
 After the ornament break, footnotes work cleanly too—just prefix IDs by
-chapter so they never collide across files [^ch1-note].
+chapter so they never collide across files[^ch1-note].
+
+***
+
+Or use three asterisks for an ordinary scene break.
 
 [^ch1-note]: Footnotes compile to native LaTeX footnotes in print and pop-up notes in EPUB.

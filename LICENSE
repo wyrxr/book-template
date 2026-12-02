@@ -1,0 +1,21 @@
+## License Summary
+
+- **Code & Layout (`tex/`, `filters/`, `styles/`, `_quarto.yml`):**
+  Licensed under the GNU General Public License v3.0 (GPL-3.0).
+- **Sample Text & Documentation:**
+  Licensed under CC BY-SA 4.0.
+
+## Excluded Identity & Press Marks
+
+The following assets are **excluded** from the open licenses above and are
+reserved as source-identifying marks of Saint Rosa's Cathedral Press:
+
+- The imprint name "Saint Rosa's Cathedral Press" and author name "Nathaniel Ingle"
+- The modified press emblem (`images/logo.png`)
+
+The underlying 19th-century Hero of Alexandria illustration used in the emblem
+is in the public domain; this exclusion applies only to the edited composite
+mark and its use to imply affiliation with or publication by Saint Rosa's
+Cathedral Press. If you reuse this template for your own publications, please
+replace `images/logo.png` and update the `imprint` and `author` fields in
+`_quarto.yml`.
