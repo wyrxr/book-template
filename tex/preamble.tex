@@ -1,0 +1,66 @@
+% --- PACKAGES (Non-clashing with Quarto's template) ---
+\usepackage{titlesec}       % Custom chapter titles
+\usepackage{fancyhdr}       % Running headers and footers
+\usepackage{ebgaramond}     % Main print serif
+\usepackage{caption}
+\usepackage{ccicons}        % Creative Commons icons (\ccbysa)
+\usepackage{csquotes}       % Recommended by biblatex
+\usepackage{censor}
+\usepackage{luatexja}       % Japanese glyph support under LuaLaTeX
+\usepackage{pgfornament}    % LuaLaTeX-native Vectorian ornaments (same #82)
+
+% Hide colored PDF hyperlink boxes cleanly
+\hypersetup{hidelinks}
+
+% --- SCENE BREAK ---
+\newcommand{\scenebreak}{%
+  \par\vspace{0.5em}
+  \begin{center}
+    \pgfornament[width=3cm]{82}
+  \end{center}
+  \par\vspace{0.5em}
+  \noindent
+}
+
+% --- CUSTOM CHAPTER AUTHOR (With ToC Entry) ---
+\makeatletter
+\newcommand{\chapterauthor}[1]{%
+  {\parindent0pt\vspace*{-25pt}%
+  \linespread{1.1}\large\scshape #1%
+  \par\nobreak\vspace*{35pt}}
+  \@afterheading%
+  \addtocontents{toc}{%
+    \protect\setlength{\parindent}{1em}%
+    {\itshape #1}\par
+    \protect\vspace{10pt}%
+  }%
+}
+\makeatother
+
+% --- HEADER / FOOTER BASE STYLE ---
+% (The static even-page book title is injected by tex/before-body.tex)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\leftmark}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+% --- CHAPTER TITLE FORMATTING ---
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {}
+  {0pt}
+  {\Huge}
+
+% Ensure BibLaTeX "Works Cited" appears in the Table of Contents
+\AtBeginDocument{%
+  \defbibheading{bibliography}[\bibname]{%
+    \chapter*{#1}%
+    \addcontentsline{toc}{chapter}{#1}%
+    \markboth{#1}{#1}%
+  }%
+}
+
+% --- TWO-COLUMN INDEX (Added to ToC) ---
+\usepackage{imakeidx}
+\makeindex[columns=2, title=Index, intoc]

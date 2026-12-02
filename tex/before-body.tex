@@ -1,0 +1,89 @@
+\frontmatter
+
+% Set running header to the current book's title automatically
+\fancyhead[RE]{\emph{\MakeUppercase{$title$}}}
+
+% --- HALF-TITLE PAGE ---
+\thispagestyle{empty}
+\vspace*{6cm}
+\begin{center}
+  {\Large \scshape $title$}
+\end{center}
+\newpage
+
+% --- TITLE PAGE ---
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+
+  {\Huge \bfseries $title$ \par}
+  \vspace{0.5cm}
+
+  $if(subtitle)$
+  {\Large \itshape $subtitle$ \par}
+  \vspace{2.5cm}
+  $else$
+  \vspace{2cm}
+  $endif$
+
+  {\large $author-role$ \par}
+  {\Large $for(author)$$author$$sep$, $endfor$ \par}
+
+  \vfill
+
+  \includegraphics[width=0.4\textwidth]{images/logo.png} \\
+  \vspace{0.25cm}
+  {\large $imprint$ \par}
+  \vspace{1cm}
+
+  {\large $date$ \par}
+\end{titlepage}
+
+% --- COPYRIGHT PAGE ---
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  Copyright \copyright\ $date$ by $for(author)$$author$$sep$, $endfor$. \\
+  \vspace{1em}
+
+  \ccbysa\ Unless otherwise noted, the original text and creative contributions in this volume are licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.\\
+  To view a copy of this license, visit:\\
+  \url{http://creativecommons.org/licenses/by-sa/4.0/}
+
+  $if(cover-credit)$
+  \vspace{1em}
+  $cover-credit$\\
+  $endif$
+
+  \vspace{2.5em}
+
+  % --- PUBLISHER CIP DATA BLOCK (Update subjects/call numbers per book) ---
+  \begin{minipage}{0.9\textwidth}
+    \small
+    \setlength{\parskip}{0.2em}
+    \setlength{\parindent}{0pt}
+
+    Publisher's Catalogue-in-Publication Data\\
+    \textit{$title$$if(subtitle)$: $subtitle$$endif$} / $for(author)$$author$$sep$, $endfor$. -- $edition$.
+
+    \vspace{0.5em}
+    p. cm. \\
+    Includes bibliographical references and index. \\
+    ISBN $isbn$ (pbk.)
+  \end{minipage}
+
+  \vspace{1.5em}
+  ISBN: $isbn$
+\end{center}
+\vspace*{\fill}
+\newpage
+
+% --- OPTIONAL DEDICATION ---
+$if(dedication)$
+\thispagestyle{empty}
+\vspace*{6cm}
+\begin{center}
+  \itshape $dedication$
+\end{center}
+\newpage
+$endif$

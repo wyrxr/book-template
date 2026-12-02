@@ -1,0 +1,26 @@
+# Quarto outputs and cache
+_book/
+.quarto/
+*_files/
+
+# LaTeX / BibLaTeX / MakeIndex build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.swp

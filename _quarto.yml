@@ -1,0 +1,69 @@
+project:
+  type: book
+  output-dir: _book
+
+# --- SWAP THESE FIELDS FOR EACH NEW BOOK ---
+book:
+  title: "Your Next Book Title"
+  subtitle: "Your Subtitle or Edition Note"
+  author: "Nathaniel Ingle"
+  date: "2026"
+  output-file: "your-next-book"
+  cover-image: images/cover.png
+  chapters:
+    - index.md                    # Preface / Introduction (unnumbered)
+    - chapters/01-chapter-one.md
+    - chapters/02-chapter-two.md
+    - chapters/99-backmatter.md
+
+# --- CUSTOM IMPRINT & COPYRIGHT VARIABLES (USED BY tex/before-body.tex) ---
+imprint: "Saint Rosa's Cathedral Press"
+isbn: "979-8-XXXX-XXXX-X"
+edition: "First Edition"
+author-role: "By"                 # Change to "Edited by" for anthologies
+cover-credit: "Cover art credit goes here."
+repo-url: "github.com/wyrxr/your-next-book"
+# Optional: comment out if a book does not need a dedication
+# dedication: "For everyone who reads the copyright page."
+
+# --- BIBLIOGRAPHY & PORTABLE MARKDOWN FILTER ---
+bibliography: bib/references.bib
+csl: bib/mla.csl
+filters:
+  - filters/book-elements.lua
+
+# --- OUTPUT FORMATS ---
+format:
+  pdf:
+    documentclass: book
+    classoption: [12pt]
+    pdf-engine: lualatex
+    keep-tex: false               # Flip to true only when debugging a LaTeX error
+    toc: true
+    number-sections: false        # Matches your \setcounter{secnumdepth}{-1}
+    cite-method: biblatex
+    biblatexoptions:
+      - style=mla
+      - backend=biber
+    biblio-title: "Works Cited"
+    geometry:
+      - paperwidth=6in
+      - paperheight=9in
+      - margin=0.75in
+      - bindingoffset=0.25in
+    template-partials:
+      - tex/before-body.tex
+    include-in-header:
+      - tex/preamble.tex
+    include-after-body:
+      - tex/after-body.tex
+
+  epub:
+    toc: true
+    number-sections: false
+    css: styles/epub-styles.css
+    epub-cover-image: images/cover.png
+
+  html:
+    theme: cosmo
+    number-sections: false
