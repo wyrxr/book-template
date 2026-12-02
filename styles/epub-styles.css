@@ -16,3 +16,9 @@ body {
   font-size: 1.25em;
   letter-spacing: 0.25em;
 }
+
+.csl-entry {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  margin-bottom: 0.5em;
+}

@@ -28,9 +28,13 @@ repo-url: "github.com/wyrxr/your-next-book"
 
 # --- BIBLIOGRAPHY & PORTABLE MARKDOWN FILTER ---
 bibliography: bib/references.bib
-csl: bib/mla.csl
+csl: bib/csl/mla.csl              # Default style if a chapter omits csl="..."
+citeproc: false                   # Handled per-chapter by chapter-cites.lua
+
 filters:
   - filters/book-elements.lua
+  - at: post-quarto
+    path: filters/chapter-cites.lua
 
 # --- OUTPUT FORMATS ---
 format:
@@ -38,14 +42,8 @@ format:
     documentclass: book
     classoption: [12pt]
     pdf-engine: lualatex
-    keep-tex: false               # Flip to true only when debugging a LaTeX error
     toc: true
-    number-sections: false        # Matches your \setcounter{secnumdepth}{-1}
-    cite-method: biblatex
-    biblatexoptions:
-      - style=mla
-      - backend=biber
-    biblio-title: "Works Cited"
+    number-sections: false
     geometry:
       - paperwidth=6in
       - paperheight=9in

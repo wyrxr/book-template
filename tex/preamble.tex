@@ -52,15 +52,6 @@
   {0pt}
   {\Huge}
 
-% Ensure BibLaTeX "Works Cited" appears in the Table of Contents
-\AtBeginDocument{%
-  \defbibheading{bibliography}[\bibname]{%
-    \chapter*{#1}%
-    \addcontentsline{toc}{chapter}{#1}%
-    \markboth{#1}{#1}%
-  }%
-}
-
 % --- TWO-COLUMN INDEX (Added to ToC) ---
 \usepackage{imakeidx}
 \makeindex[columns=2, title=Index, intoc]
